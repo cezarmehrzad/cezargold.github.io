@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CeZaR Gold | فروش گلد هایرایز و آگهی آیتم‌ها</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font (for better Latin character display alongside Persian) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Embed Vazirmatn Font for robust Persian support */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #0d0c1d;
+            color: #e5e7eb;
+        }
+        .gold-gradient {
+            background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+            color: #1a1a1a;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #0d0c1d, #1a1a1a);
+        }
+        .view-section {
+            display: none; /* Hidden by default for view management */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="header-gradient shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center flex-wrap">
+            <h1 class="text-3xl font-extrabold text-[#FFD700] tracking-widest mb-2 sm:mb-0">
+                CeZaR <span class="text-white">Gold</span>
+            </h1>
+            
+            <nav class="flex items-center space-x-4 space-x-reverse text-sm sm:text-base">
+                <a href="#" onclick="changeView('gold-packages-view'); return false;" class="nav-item text-gray-300 hover:text-white transition duration-300">خرید گلد</a>
+                <a href="#" onclick="changeView('ad-submission-view'); return false;" class="nav-item text-gray-300 hover:text-white transition duration-300">ثبت آگهی آیتم</a>
+                <a href="#" onclick="changeView('marketplace-view'); return false;" class="nav-item text-gray-300 hover:text-white transition duration-300">بازارچه</a>
+                
+                <!-- Admin Tab (Conditionally Visible) -->
+                <a href="#" id="admin-tab" onclick="changeView('admin-review-view'); return false;" class="nav-item text-red-400 hover:text-red-300 transition duration-300 hidden font-bold border border-red-400 rounded-lg p-1 px-2">پنل ادمین</a>
+            </nav>
+
+            <!-- Admin Toggle Button -->
+            <button id="admin-toggle-btn" class="text-xs mt-2 sm:mt-0 px-3 py-1 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white transition duration-300">
+                ورود ادمین
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content (Swappable Views) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Banner Section (Remains on all main views for context) -->
+        <section class="mb-16 p-8 rounded-xl shadow-2xl bg-[#1a1a2e] border border-[#FFD700]/30 text-center">
+            <h2 class="text-4xl sm:text-5xl font-black mb-4 text-[#FFD700]">به دنیای گلد هایرایز خوش آمدید!</h2>
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                گلد مورد نیاز بازی هایرایز (Highrise) را با بهترین قیمت و معتبرترین روش از خود ما تهیه کنید.
+            </p>
+        </section>
+
+        <!-- 1. Gold Packages View -->
+        <section id="gold-packages-view" class="view-section">
+            <h2 class="text-3xl font-bold text-center mb-10 border-b-2 border-[#FFD700] pb-2 text-white">بسته‌های ویژه گلد</h2>
+            <p class="text-center text-sm text-gray-400 mb-8">
+                توجه: نرخ دلار به تومان (برای نمایش قیمت) ثابت و فرضی است. نرخ فعلی: ۱ دلار = <span class="font-bold text-green-400">۱٠٨,٠٠٠</span> تومان
+            </p>
+
+            <div id="packages-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                <!-- Packages will be generated here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- 2. Ad Submission Form View -->
+        <section id="ad-submission-view" class="view-section">
+            <h2 class="text-3xl font-bold text-center mb-10 border-b-2 border-[#FFD700] pb-2 text-white">ثبت آگهی فروش آیتم درون بازی</h2>
+            <div class="max-w-2xl mx-auto p-8 bg-[#1a1a2e] rounded-xl shadow-2xl border border-[#FFD700]/30">
+                <p class="text-gray-400 mb-6 text-sm">
+                    لطفاً اطلاعات آیتم خود را وارد کنید. آگهی شما پس از بررسی توسط تیم ادمین (حداکثر تا ۲۴ ساعت) تایید و در بخش **بازارچه** نمایش داده خواهد شد.
+                </p>
+
+                <form id="ad-submission-form">
+                    <div class="mb-4">
+                        <label for="item-name" class="block text-sm font-medium text-gray-300 mb-1">نام آیتم:</label>
+                        <input type="text" id="item-name" required class="w-full p-3 rounded-lg bg-[#0d0c1d] border border-gray-600 focus:border-[#FFD700] focus:ring focus:ring-[#FFD700]/50 text-white" placeholder="مثال: کلاه طلایی افسانه‌ای">
+                    </div>
+                    <div class="mb-4">
+                        <label for="item-image" class="block text-sm font-medium text-gray-300 mb-1">لینک تصویر آیتم (URL):</label>
+                        <input type="url" id="item-image" required class="w-full p-3 rounded-lg bg-[#0d0c1d] border border-gray-600 focus:border-[#FFD700] focus:ring focus:ring-[#FFD700]/50 text-white" placeholder="مثال: https://placehold.co/400x300/1a1a2e/ffffff?text=Item+Image">
+                        <p class="text-xs text-gray-500 mt-1">آیتم شما بدون تصویر مناسب تایید نخواهد شد.</p>
+                    </div>
+                    <div class="mb-6">
+                        <label for="item-price" class="block text-sm font-medium text-gray-300 mb-1">قیمت فروش به تومان:</label>
+                        <input type="number" id="item-price" required min="1000" class="w-full p-3 rounded-lg bg-[#0d0c1d] border border-gray-600 focus:border-[#FFD700] focus:ring focus:ring-[#FFD700]/50 text-white" placeholder="مثال: ۵۰۰۰۰۰">
+                    </div>
+
+                    <button type="submit" class="w-full p-3 gold-gradient font-bold rounded-lg shadow-xl hover:shadow-gold-lg transition duration-300 transform hover:scale-[1.02] disabled:opacity-50" id="submit-ad-btn">
+                        ثبت آگهی برای بررسی
+                    </button>
+                </form>
+
+                <!-- Status Message -->
+                <div id="status-message" class="mt-4 text-center p-3 rounded-lg hidden"></div>
+            </div>
+        </section>
+
+        <!-- 3. Marketplace View (Displays Approved Ads) -->
+        <section id="marketplace-view" class="view-section">
+            <h2 class="text-3xl font-bold text-center mb-10 border-b-2 border-[#FFD700] pb-2 text-white">بازارچه آیتم‌های تایید شده</h2>
+            <div id="marketplace-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <p id="marketplace-loading" class="col-span-full text-center text-gray-500">در حال بارگذاری آگهی‌ها...</p>
+                <!-- Approved ads will be loaded here -->
+            </div>
+        </section>
+
+        <!-- 4. Admin Review View (Displays Pending Ads) -->
+        <section id="admin-review-view" class="view-section">
+            <h2 class="text-3xl font-bold text-center mb-10 border-b-2 border-red-600 pb-2 text-red-400">پنل ادمین: بررسی آگهی‌ها (فقط ادمین)</h2>
+            <div id="admin-review-container" class="space-y-6">
+                <p id="admin-loading" class="text-center text-gray-500">در حال بارگذاری آگهی‌های در انتظار بررسی...</p>
+                <!-- Pending ads will be loaded here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NEW: Info and Support Section (ارتباط با ما, درباره ما, سوالات متداول, پشتیبانی) -->
+    <section id="info-and-contact-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-3xl font-bold text-center mb-10 border-b-2 border-gray-600 pb-2 text-white">مرکز اطلاعات و پشتیبانی</h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Column 1 & 2: About Us, FAQ, Contact Info (Informational Links) -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- درباره ما و ارتباط -->
+                <div id="about-us-section" class="bg-[#1a1a2e] p-6 rounded-xl shadow-2xl border border-gray-700/50">
+                    <h3 class="text-2xl font-bold text-[#FFD700] mb-4">درباره ما و ارتباط</h3>
+                    <p class="text-gray-300 mb-4">
+                        CeZaR Gold مرجع تخصصی خرید و فروش گلد و آیتم‌های کمیاب بازی هایرایز است. ماموریت ما ارائه سریع‌ترین و امن‌ترین خدمات با شفاف‌ترین نرخ تبدیل ارز می‌باشد. ما از سال ۲۰۲۵ فعالیت خود را با هدف ارتقاء تجربه کاربری شما آغاز کردیم.
+                    </p>
+                    <div class="space-y-2 text-sm">
+                        <p class="flex items-center text-gray-400">
+                            <span class="ml-2 font-mono text-white">ایمیل:</span> info@cezargold.com
+                        </p>
+                        <p class="flex items-center text-gray-400">
+                            <span class="ml-2 font-mono text-white">پشتیبانی تلگرام:</span> @CeZaRSupport
+                        </p>
+                    </div>
+                </div>
+
+                <!-- سوالات متداول / FAQ -->
+                <div id="faq-section" class="bg-[#1a1a2e] p-6 rounded-xl shadow-2xl border border-gray-700/50">
+                    <h3 class="text-2xl font-bold text-[#FFD700] mb-4">سوالات متداول (FAQ)</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-white">۱. نرخ گلد چگونه محاسبه می‌شود؟</p>
+                            <p class="text-gray-400 text-sm mt-1">نرخ گلد بر اساس قیمت دلار ۱٠٨,٠٠٠ تومان محاسبه و اعلام می‌شود.</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">۲. آگهی آیتم من چقدر طول می‌کشد تا تایید شود؟</p>
+                            <p class="text-gray-400 text-sm mt-1">تایید آگهی‌ها معمولاً کمتر از ۲۴ ساعت طول می‌کشد و پس از تایید در بخش "بازارچه" نمایش داده می‌شوند. (آگهی‌های تایید نشده در پنل ادمین قابل مشاهده هستند.)</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">۳. آیا خدمات شما قانونی و مطمئن است؟</p>
+                            <p class="text-gray-400 text-sm mt-1">بله، تمامی تراکنش‌ها به صورت مستقیم و امن انجام می‌شود و تضمین کننده سلامت معامله هستیم. هدف ما ارائه بهترین نرخ و خدمات است.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3: AI Support Chat (ارتباط با پشتیبانی) -->
+            <div id="support-chat-section" class="bg-[#1a1a2e] p-6 rounded-xl shadow-2xl border border-[#FFD700]/50 lg:col-span-1 flex flex-col h-[500px]">
+                <h3 class="text-2xl font-bold text-[#FFD700] mb-4 border-b border-gray-700 pb-2">پشتیبانی هوشمند (AI)</h3>
+                
+                <div id="chat-box" class="flex-grow overflow-y-auto space-y-4 p-2 mb-4 bg-[#0d0c1d] rounded-lg border border-gray-800">
+                    <div class="flex justify-start">
+                        <div class="bg-indigo-600 text-white p-3 rounded-xl rounded-bl-sm max-w-[80%] shadow-md">
+                            سلام! من هوش مصنوعی پشتیبانی سزار گلد هستم. در مورد قیمت‌ها، ثبت آگهی یا قوانین سایت سوالی دارید؟
+                        </div>
+                    </div>
+                    <!-- Messages will be appended here -->
+                </div>
+
+                <form id="chat-form" class="flex">
+                    <input type="text" id="chat-input" placeholder="سوال خود را اینجا بپرسید..." class="flex-grow p-3 rounded-r-lg bg-[#0d0c1d] border border-gray-600 focus:border-[#FFD700] text-white focus:outline-none">
+                    <button type="submit" id="chat-send-btn" class="p-3 bg-green-600 hover:bg-green-700 text-white rounded-l-lg transition duration-300 disabled:opacity-50">
+                        ارسال
+                    </button>
+                </form>
+                <p id="chat-status" class="text-xs text-center mt-2 text-gray-500 hidden">در حال تایپ...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a1a2e] border-t border-[#FFD700]/30 mt-12 py-6 text-center text-gray-400">
+        <p>&copy; 2025 CeZaR Gold. تمامی حقوق محفوظ است.</p>
+        <p class="text-xs mt-2">شناسه کاربر: <span id="display-user-id" class="font-mono text-xs text-gray-200">در حال اتصال...</span></p>
+    </footer>
+
+    <!-- Firebase Imports (MUST use module for all imports) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, updateDoc, onSnapshot, collection, query, where, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- GLOBAL STATE & CONFIG ---
+        let app;
+        let db;
+        let auth;
+        let userId = 'anonymous'; // Default ID
+        let isAuthReady = false;
+        let isAdmin = false; // Admin simulation state
+        let currentView = 'gold-packages-view'; // Initial view
+
+        // Mandatorily provided variables by the Canvas environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        const USD_RATE = 108000; // نرخ جدید: ۱ دلار = ۱۰۸,۰۰۰ تومان
+
+        // --- FIREBASE INITIALIZATION & AUTH ---
+        if (firebaseConfig) {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            setLogLevel('debug'); // Enable Firestore logging
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    userId = user.uid;
+                    isAuthReady = true;
+                } else if (initialAuthToken) {
+                    try { await signInWithCustomToken(auth, initialAuthToken); } 
+                    catch (error) {
+                        console.error("Firebase: Error signing in with custom token:", error);
+                        try { await signInAnonymously(auth); } 
+                        catch (anonError) { console.error("Firebase: Error signing in anonymously as fallback:", anonError); }
+                    }
+                } else {
+                    try { await signInAnonymously(auth); } 
+                    catch (error) { console.error("Firebase: Error signing in anonymously:", error); }
+                }
+                document.getElementById('display-user-id').textContent = userId;
+                changeView(currentView); // Initial view load after auth
+            });
+        } else {
+            console.error("Firebase configuration is missing.");
+        }
+
+        // --- VIEW MANAGEMENT LOGIC ---
+
+        const viewSections = document.querySelectorAll('.view-section');
+        const adminTab = document.getElementById('admin-tab');
+
+        function changeView(viewId) {
+            currentView = viewId;
+            // Hide all views
+            viewSections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show the requested view
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.style.display = 'block';
+            }
+
+            // Load data specific to the view
+            if (viewId === 'marketplace-view') {
+                loadMarketplaceAds();
+            } else if (viewId === 'admin-review-view') {
+                loadAdminReviewAds();
+            }
+        }
+
+        // Initialize view on page load
+        window.onload = () => changeView(currentView);
+
+
+        // --- ADMIN TOGGLE SIMULATION ---
+
+        const adminToggleBtn = document.getElementById('admin-toggle-btn');
+        adminToggleBtn.addEventListener('click', () => {
+            isAdmin = !isAdmin;
+            if (isAdmin) {
+                adminToggleBtn.textContent = 'خروج ادمین';
+                adminToggleBtn.classList.replace('bg-indigo-600', 'bg-red-600');
+                adminTab.classList.remove('hidden');
+                changeView('admin-review-view'); // Switch to admin panel upon activation
+            } else {
+                adminToggleBtn.textContent = 'ورود ادمین';
+                adminToggleBtn.classList.replace('bg-red-600', 'bg-indigo-600');
+                adminTab.classList.add('hidden');
+                changeView('gold-packages-view'); // Return to home view
+            }
+        });
+
+
+        // --- PRICING LOGIC & DISPLAY ---
+
+        /**
+         * Calculates the final price in USD and Toman based on the user's logic.
+         * @param {number} gold - Amount of gold.
+         * @returns {{usd: string, toman: string, discount: string, finalUSD: number}}
+         */
+        function calculatePrice(gold) {
+            let basePrice = 0;
+            let discountRate = 0; // 0.0 to 1.0
+
+            if (gold >= 100 && gold <= 400) {
+                // 100-400 Gold: $0.30 per 100 Gold
+                basePrice = (gold / 100) * 0.30;
+                discountRate = 0;
+            } else if (gold === 500) {
+                // 500 Gold: $1.50 with 10% discount
+                basePrice = 1.50;
+                discountRate = 0.10;
+            } else if (gold > 500 && gold <= 900) {
+                // Base 500 Gold (1.50 * 0.90 = 1.35) + additional Gold at $0.275 per 100
+                const basePrice500 = 1.50 * 0.90; // $1.35
+                const additionalGold = gold - 500;
+                const additionalBlocks = Math.round(additionalGold / 100);
+                // Note: The structure implies fixed steps (600, 700, 800, 900)
+                basePrice = basePrice500 + (additionalBlocks * 0.275);
+                discountRate = 0; // Discount is already calculated in base price and unit price is lower
+            } else if (gold === 1000) {
+                // 1000 Gold: $3.00 with 20% discount
+                basePrice = 3.00;
+                discountRate = 0.20;
+            } else {
+                // Fallback: Use standard $0.30 per 100 Gold
+                basePrice = (gold / 100) * 0.30;
+                discountRate = 0;
+            }
+
+            const finalUSD = basePrice * (1 - discountRate);
+            const finalToman = finalUSD * USD_RATE;
+
+            return {
+                usd: basePrice.toFixed(2),
+                toman: Math.round(finalToman).toLocaleString('fa-IR'),
+                discount: (discountRate * 100).toFixed(0),
+                finalUSD: finalUSD
+            };
+        }
+
+        const packages = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+        const packagesContainer = document.getElementById('packages-container');
+
+        // Generate package cards
+        packages.forEach(gold => {
+            const pricing = calculatePrice(gold);
+            const hasDiscount = pricing.discount > 0;
+            const originalToman = Math.round(pricing.usd * USD_RATE).toLocaleString('fa-IR');
+
+            const cardHtml = `
+                <div class="bg-[#1a1a2e] p-6 rounded-xl shadow-2xl border border-[#FFD700]/30 flex flex-col items-center text-center transition duration-300 hover:scale-[1.03] relative">
+                    ${hasDiscount ? `<span class="absolute top-0 left-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-br-lg rounded-tl-xl">تخفیف ${pricing.discount}%</span>` : ''}
+                    <h3 class="text-4xl font-black mb-3 text-white">${gold.toLocaleString('fa-IR')} <span class="text-[#FFD700]">گلد</span></h3>
+
+                    ${hasDiscount ? `<p class="text-sm text-red-400 line-through mb-1">قیمت پایه: ${originalToman} تومان</p>` : ''}
+                    
+                    <p class="text-xl font-extrabold mb-4 text-[#FFD700]">قیمت نهایی:</p>
+                    <p class="text-4xl font-extrabold gold-gradient px-4 py-2 rounded-lg mb-6 shadow-lg">
+                        ${pricing.toman}
+                        <span class="text-xl font-normal">تومان</span>
+                    </p>
+                    <p class="text-xs text-gray-500 mb-4">معادل ${pricing.finalUSD.toFixed(2)} دلار</p>
+
+                    <button class="w-full p-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition duration-300">
+                        خرید
+                    </button>
+                </div>
+            `;
+            packagesContainer.innerHTML += cardHtml;
+        });
+
+
+        // --- AD SUBMISSION LOGIC (FORM) ---
+
+        const adForm = document.getElementById('ad-submission-form');
+        const statusMessage = document.getElementById('status-message');
+        const submitBtn = document.getElementById('submit-ad-btn');
+
+        adForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!isAuthReady) {
+                showMessage("در حال اتصال به پایگاه داده... لطفا چند ثانیه صبر کنید.", 'bg-yellow-800');
+                return;
+            }
+
+            const itemName = document.getElementById('item-name').value;
+            const itemImage = document.getElementById('item-image').value;
+            const itemPrice = parseInt(document.getElementById('item-price').value, 10);
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'در حال ارسال...';
+            showMessage('در حال ارسال آگهی به سرور...', 'bg-blue-800');
+
+            // Firestore Path: /artifacts/{appId}/public/data/ad_submissions
+            const collectionPath = `artifacts/${appId}/public/data/ad_submissions`;
+            const adData = {
+                itemName: itemName,
+                itemImageURL: itemImage,
+                priceToman: itemPrice,
+                status: 'pending', // Awaiting admin review
+                submittedBy: userId,
+                timestamp: serverTimestamp()
+            };
+
+            try {
+                const docRef = await addDoc(collection(db, collectionPath), adData);
+                showMessage(`آگهی شما با موفقیت ثبت شد و در انتظار تایید ادمین است. (ID: ${docRef.id})`, 'bg-green-600');
+                adForm.reset();
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                showMessage("خطا در ثبت آگهی. لطفا دوباره تلاش کنید.", 'bg-red-600');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'ثبت آگهی برای بررسی';
+            }
+        });
+
+        function showMessage(message, className) {
+            statusMessage.textContent = message;
+            statusMessage.className = `mt-4 text-center p-3 rounded-lg block ${className} text-white`;
+        }
+
+        // --- MARKETPLACE DISPLAY LOGIC ---
+
+        const marketplaceContainer = document.getElementById('marketplace-container');
+
+        function loadMarketplaceAds() {
+            if (!isAuthReady) {
+                marketplaceContainer.innerHTML = '<p class="col-span-full text-center text-yellow-500">در حال احراز هویت...</p>';
+                return;
+            }
+
+            const collectionPath = `artifacts/${appId}/public/data/ad_submissions`;
+            // Query for ads where status is 'approved'
+            const q = query(collection(db, collectionPath), where('status', '==', 'approved'));
+            
+            // Real-time listener for approved ads
+            onSnapshot(q, (snapshot) => {
+                const ads = [];
+                snapshot.forEach((doc) => {
+                    ads.push({ id: doc.id, ...doc.data() });
+                });
+
+                if (ads.length === 0) {
+                    marketplaceContainer.innerHTML = '<p class="col-span-full text-center text-gray-500">در حال حاضر آگهی تایید شده‌ای در بازارچه وجود ندارد.</p>';
+                    return;
+                }
+
+                marketplaceContainer.innerHTML = ads.map(ad => `
+                    <div class="bg-[#1a1a2e] p-5 rounded-xl shadow-xl border border-green-500/50 flex flex-col items-start transition duration-300 hover:shadow-green-lg">
+                        <img src="${ad.itemImageURL}" onerror="this.onerror=null;this.src='https://placehold.co/400x300/1a1a2e/ffffff?text=Item+Image';" alt="${ad.itemName}" class="w-full h-40 object-cover rounded-lg mb-4 border border-gray-600">
+                        <h3 class="text-xl font-bold text-white mb-2">${ad.itemName}</h3>
+                        <p class="text-3xl font-extrabold gold-gradient px-3 py-1 rounded-md mb-3 shadow-md">
+                            ${ad.priceToman.toLocaleString('fa-IR')} <span class="text-lg font-normal">تومان</span>
+                        </p>
+                        <p class="text-xs text-gray-400 mb-4">ثبت شده توسط: ${ad.submittedBy.substring(0, 8)}...</p>
+                        <button class="w-full p-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition duration-300">
+                            تماس برای خرید
+                        </button>
+                    </div>
+                `).join('');
+            }, (error) => {
+                console.error("Error loading marketplace ads: ", error);
+                marketplaceContainer.innerHTML = '<p class="col-span-full text-center text-red-500">خطا در بارگذاری بازارچه.</p>';
+            });
+        }
+
+
+        // --- ADMIN REVIEW LOGIC ---
+
+        const adminReviewContainer = document.getElementById('admin-review-container');
+
+        async function updateAdStatus(docId, newStatus) {
+            const docRef = doc(db, `artifacts/${appId}/public/data/ad_submissions`, docId);
+            try {
+                await updateDoc(docRef, {
+                    status: newStatus,
+                    reviewedAt: serverTimestamp(),
+                    reviewedBy: userId
+                });
+                console.log(`Ad ${docId} updated to ${newStatus}`);
+            } catch (error) {
+                console.error(`Error updating status for ${docId}:`, error);
+                // Custom UI notification should be used instead of alert
+                // For this exercise, we keep a console log.
+            }
+        }
+
+        function loadAdminReviewAds() {
+            if (!isAdmin) {
+                adminReviewContainer.innerHTML = '<p class="text-center text-red-500 font-bold">شما دسترسی ادمین ندارید.</p>';
+                return;
+            }
+
+            const collectionPath = `artifacts/${appId}/public/data/ad_submissions`;
+            // Query for ads where status is 'pending'
+            const q = query(collection(db, collectionPath), where('status', '==', 'pending'));
+
+            // Real-time listener for pending ads
+            onSnapshot(q, (snapshot) => {
+                const ads = [];
+                snapshot.forEach((doc) => {
+                    ads.push({ id: doc.id, ...doc.data() });
+                });
+
+                if (ads.length === 0) {
+                    adminReviewContainer.innerHTML = '<p class="text-center text-gray-500">آگهی در انتظار بررسی جدیدی وجود ندارد.</p>';
+                    return;
+                }
+
+                adminReviewContainer.innerHTML = ads.map(ad => `
+                    <div class="bg-[#1a1a2e] p-5 rounded-xl shadow-xl border border-red-600/50">
+                        <h3 class="text-xl font-bold text-red-300 mb-2">${ad.itemName}</h3>
+                        <div class="flex flex-col sm:flex-row gap-4 mb-4">
+                            <img src="${ad.itemImageURL}" onerror="this.onerror=null;this.src='https://placehold.co/150x100/1a1a2e/ffffff?text=No+Image';" alt="${ad.itemName}" class="w-full sm:w-1/3 h-32 object-cover rounded-lg border border-gray-600">
+                            <div class="text-sm space-y-1">
+                                <p class="text-white">قیمت: <span class="font-bold">${ad.priceToman.toLocaleString('fa-IR')} تومان</span></p>
+                                <p class="text-gray-400">شناسه آگهی: <span class="font-mono text-xs">${ad.id}</span></p>
+                                <p class="text-gray-400">ارسال کننده: <span class="font-mono text-xs">${ad.submittedBy}</span></p>
+                                <p class="text-gray-400">وضعیت: <span class="text-yellow-400 font-bold">${ad.status}</span></p>
+                                <p class="text-gray-400">زمان ارسال: ${ad.timestamp ? new Date(ad.timestamp.toMillis()).toLocaleString('fa-IR') : 'نامشخص'}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3 mt-4">
+                            <button onclick="window.updateAdStatus('${ad.id}', 'approved')" class="flex-1 p-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition duration-300">
+                                تایید آگهی
+                            </button>
+                            <button onclick="window.updateAdStatus('${ad.id}', 'rejected')" class="flex-1 p-2 bg-gray-500 hover:bg-gray-600 text-white font-bold rounded-lg transition duration-300">
+                                رد آگهی
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }, (error) => {
+                console.error("Error loading admin review ads: ", error);
+                adminReviewContainer.innerHTML = '<p class="text-center text-red-500">خطا در بارگذاری پنل ادمین.</p>';
+            });
+        }
+        
+        // --- AI SUPPORT CHAT LOGIC ---
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatBox = document.getElementById('chat-box');
+        const chatSendBtn = document.getElementById('chat-send-btn');
+        const chatStatus = document.getElementById('chat-status');
+
+        // System Instruction containing site knowledge for the AI
+        const SYSTEM_INSTRUCTION = `
+            شما هوش مصنوعی پشتیبانی سایت CeZaR Gold هستید. وظیفه شما پاسخ دادن به سوالات کاربران بر اساس اطلاعات زیر و به زبان فارسی است. 
+            شما باید دوستانه و دقیق باشید.
+            
+            اطلاعات سایت:
+            1. **نام و خدمات:** CeZaR Gold مرجع تخصصی فروش گلد و آیتم‌های بازی هایرایز (Highrise) است.
+            2. **نرخ ارز:** نرخ تبدیل دلار به تومان برای محاسبه قیمت‌ها ۱ دلار = ۱٠٨,٠٠٠ تومان ثابت شده است.
+            3. **قیمت گلد:** قیمت پایه گلد $0.30 به ازای ۱۰۰ گلد است. بسته‌های ۵۰۰ گلد ۱۰٪ تخفیف و بسته‌های ۱۰۰۰ گلد ۲۰٪ تخفیف دارند.
+            4. **بازارچه آیتم:** کاربران می‌توانند آگهی فروش آیتم ثبت کنند. این آگهی‌ها باید توسط ادمین سایت تأیید شوند (وضعیت 'pending' به 'approved' تبدیل شود) تا در بخش بازارچه نمایش داده شوند. تاییدیه معمولاً زیر ۲۴ ساعت انجام می‌شود.
+            5. **تماس:** پشتیبانی در تلگرام: @CeZaRSupport و ایمیل: info@cezargold.com.
+            
+            پاسخ‌های شما باید تنها بر اساس این اطلاعات باشد.
+        `;
+
+        // Helper function to handle API call with retry mechanism (Exponential Backoff)
+        async function callGeminiAPI(prompt, maxRetries = 3) {
+            const apiKey = ""; // Leave as-is
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+            };
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && i < maxRetries - 1) { // 429 Too Many Requests
+                            const delay = Math.pow(2, i) * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            continue;
+                        }
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "پاسخی از طرف هوش مصنوعی دریافت نشد.";
+
+                } catch (error) {
+                    console.error("Gemini API Error:", error);
+                    if (i === maxRetries - 1) {
+                        return "متاسفانه در حال حاضر امکان اتصال به پشتیبانی هوشمند وجود ندارد. لطفاً از طریق تلگرام یا ایمیل با ما تماس بگیرید.";
+                    }
+                }
+            }
+        }
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userQuery = chatInput.value.trim();
+
+            if (!userQuery) return;
+
+            // 1. Display user message
+            appendMessage(userQuery, 'user');
+            chatInput.value = '';
+
+            // 2. Disable input and show status
+            chatInput.disabled = true;
+            chatSendBtn.disabled = true;
+            chatStatus.textContent = 'در حال تایپ...';
+            chatStatus.classList.remove('hidden');
+
+            // 3. Call AI
+            const responseText = await callGeminiAPI(userQuery);
+
+            // 4. Display AI response
+            appendMessage(responseText, 'ai');
+
+            // 5. Re-enable input and hide status
+            chatInput.disabled = false;
+            chatSendBtn.disabled = false;
+            chatStatus.classList.add('hidden');
+            chatInput.focus();
+        });
+
+        function appendMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+
+            const contentDiv = document.createElement('div');
+            const senderBg = sender === 'user' ? 'bg-green-600 text-white' : 'bg-indigo-600 text-white';
+            const senderRound = sender === 'user' ? 'rounded-xl rounded-br-sm' : 'rounded-xl rounded-bl-sm';
+
+            contentDiv.className = `${senderBg} p-3 ${senderRound} max-w-[80%] shadow-md whitespace-pre-wrap`;
+            
+            // Basic text formatting for AI responses
+            const formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            contentDiv.innerHTML = formattedText;
+            
+            messageDiv.appendChild(contentDiv);
+            chatBox.appendChild(messageDiv);
+
+            // Scroll to bottom
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Expose functions globally for HTML inline events
+        window.changeView = changeView;
+        window.updateAdStatus = updateAdStatus;
+
+    </script>
+
+</body>
+</html>
